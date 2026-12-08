@@ -1,0 +1,370 @@
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #2c41e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(110, 180, 255, 0.22),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(0, 245, 255, 0.16),
+      transparent 40%
+    );
+  z-index: 0;
+}
+
+.container {
+  width: 600px;
+  height: 400px;
+  position: relative;
+  perspective: 1400px;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.4s ease;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px rgba(110, 220, 255, 0.35),
+    0 0 30px rgba(0, 190, 255, 0.22),
+    0 18px 40px rgba(0, 0, 40, 0.25);
+  cursor: pointer;
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+.card:not(.flipped):hover {
+  transform: translateY(-7px) rotateX(2deg);
+  box-shadow:
+    0 0 16px rgba(160, 240, 255, 0.9),
+    0 0 35px rgba(0, 225, 255, 0.65),
+    0 0 65px rgba(0, 120, 255, 0.35),
+    0 25px 45px rgba(0, 0, 40, 0.3);
+}
+
+.card.flipped:hover {
+  transform: translateY(-7px) rotateY(180deg) rotateX(2deg);
+  box-shadow:
+    0 0 16px rgba(160, 240, 255, 0.9),
+    0 0 35px rgba(0, 225, 255, 0.65),
+    0 0 65px rgba(0, 120, 255, 0.35),
+    0 25px 45px rgba(0, 0, 40, 0.3);
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 10px rgba(110, 220, 255, 0.3),
+      0 0 25px rgba(0, 190, 255, 0.18),
+      0 18px 40px rgba(0, 0, 40, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px rgba(110, 220, 255, 0.55),
+      0 0 35px rgba(0, 190, 255, 0.3),
+      0 18px 40px rgba(0, 0, 40, 0.25);
+  }
+}
+
+
+.card > .front,
+.card > .back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0f0f0 0%,
+      #d8dce3 48%,
+      #c9d1dc 100%
+    );
+
+  border: 2px solid rgba(210, 250, 255, 0.95);
+
+  box-shadow:
+    inset 0 0 0 5px rgba(44, 65, 230, 0.06),
+    inset 0 0 25px rgba(80, 190, 255, 0.12);
+}
+
+.card > .front::before,
+.card > .back::before {
+  content: "";
+  position: absolute;
+  inset: 12px 20px;
+  border: 1px solid rgba(44, 65, 230, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card > .front::after,
+.card > .back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 42%,
+    rgba(80, 220, 255, 0.18) 50%,
+    transparent 72%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.card:hover > .front::after,
+.card:hover > .back::after {
+  opacity: 1;
+}
+
+.front {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.front-front {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 45px 85px;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: #292723;
+}
+
+.card img {
+  display: block;
+  width: 220px;
+  height: 150px;
+  max-width: 80%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(44, 65, 230, 0.45),
+    0 0 15px rgba(0, 170, 255, 0.22),
+    0 8px 18px rgba(20, 35, 80, 0.18);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.035);
+  box-shadow:
+    0 0 0 1px rgba(44, 65, 230, 0.65),
+    0 0 22px rgba(0, 190, 255, 0.45),
+    0 8px 18px rgba(20, 35, 80, 0.18);
+}
+
+.name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 8px;
+  text-align: center;
+  color: #292723;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+.card > .back {
+  transform: rotateY(180deg);
+  padding: 45px 85px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+
+  font-family: "Playfair Display", Georgia, serif;
+  color: #292723;
+}
+
+.back-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.back-content h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+.back-content p:first-of-type {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+  margin: 0;
+  color: #777067;
+}
+
+.back-content h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  margin: 24px 0 10px;
+  color: #343d8e;
+}
+
+.back-content p:not(:first-of-type) {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+  color: #777067;
+}
+
+.back-content small {
+  display: block;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-align: right;
+  line-height: 1.5;
+  margin-top: 20px;
+  color: #777067;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+
+@media (max-width: 650px) {
+  .container {
+    width: 92vw;
+    height: 61.33vw;
+    max-height: 400px;
+  }
+
+  .front-front {
+    font-size: 20px;
+    letter-spacing: 4px;
+    padding: 30px 48px;
+    gap: 8px;
+  }
+
+  .card img {
+    width: 38%;
+    height: 36%;
+  }
+
+  .name {
+    font-size: 18px;
+    letter-spacing: 5px;
+  }
+
+  .card > .back {
+    padding: 28px 48px;
+  }
+
+  .back-content h2 {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .back-content p:first-of-type {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .back-content h3 {
+    font-size: 11px;
+    margin-top: 12px;
+    margin-bottom: 5px;
+  }
+
+  .back-content p:not(:first-of-type) {
+    font-size: 8px;
+  }
+
+  .back-content small {
+    font-size: 7px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    transition: none;
+  }
+
+  .card img,
+  .card > .front::after,
+  .card > .back::after {
+    transition: none;
+  }
+}
